@@ -645,14 +645,16 @@ const Practice = (() => {
       return;
     }
     const s = lastResult;
-    const verdict = s.score >= 85 ? "متابع للقارئ كويس" : s.score >= 70 ? "قريب، محتاج ضبط" : "بعيد عن خط القارئ";
+    const verdict = s.score >= 80 ? "متابع للقارئ كويس" : s.score >= 60 ? "قريب، محتاج ضبط" : s.score >= 40 ? "فيه أجزاء ماشية وأجزاء لأ" : "بعيد عن خط القارئ";
     const ring = 2 * Math.PI * 50, dash = (s.score / 100) * ring;
     const lines = [];
-    lines.push(s.score >= 85
+    lines.push(s.score >= 80
       ? { k: "good", t: "خط صوتك ماشي مع خط الشيخ في أغلب الآية." }
-      : s.score >= 70
+      : s.score >= 60
         ? { k: "info", t: "ماشي معاه في أجزاء، وفيه لحظات زغت فيها. راجع الجزء اللي فوقه علامة على الرسم." }
-        : { k: "warn", t: "صوتك بعيد عن لحن الآية. اسمع الشيخ تاني مرة وردّد معاه قبل ما تسجل." });
+        : s.score >= 40
+          ? { k: "info", t: "نص الآية ماشي معاه ونص لأ. خدها جزء جزء: اسمع الجملة، وقّف، وردّدها لوحدك." }
+          : { k: "warn", t: "صوتك بعيد عن لحن الآية. اسمع الشيخ تاني مرة وردّد معاه قبل ما تسجل." });
     const tilt = Math.abs(s.offset) >= 2
       ? `انت بتقرأ ${s.offset > 0 ? "أعلى" : "أوطى"} من الشيخ بحوالي ${AR(Math.abs(s.offset).toFixed(1).replace(".0", ""))} نغمة، والمقارنة بالمسافات بين النغمات فده مش بيأثر على النتيجة.`
       : "طبقتك قريبة من طبقة الشيخ.";
@@ -673,7 +675,7 @@ const Practice = (() => {
         <div class="score-ring">
           <svg viewBox="0 0 118 118" width="118" height="118">
             <circle cx="59" cy="59" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
-            <circle cx="59" cy="59" r="50" fill="none" stroke="${s.score >= 85 ? "#7ec98a" : s.score >= 70 ? "#dcb56a" : "#e2837a"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash} ${ring}"/>
+            <circle cx="59" cy="59" r="50" fill="none" stroke="${s.score >= 80 ? "#7ec98a" : s.score >= 60 ? "#dcb56a" : "#e2837a"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash} ${ring}"/>
           </svg>
           <div class="score-num">${AR(s.score)}<small>/١٠٠</small></div>
         </div>

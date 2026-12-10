@@ -1,4 +1,4 @@
-const CACHE = "maqamat-v1";
+const CACHE = "maqamat-v2";
 const FILES = ["./", "index.html"];
 
 self.addEventListener("install", (e) => {
@@ -13,15 +13,25 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => {
-      if (hit) return hit;
-      return fetch(e.request).then((res) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const same = new URL(req.url).origin === location.origin;
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then((res) => {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        caches.open(CACHE).then((c) => c.put("index.html", copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match("index.html"));
-    })
+      }).catch(() => caches.match("index.html").then((hit) => hit || caches.match("./")))
+    );
+    return;
+  }
+  if (!same) return;
+  e.respondWith(
+    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      return res;
+    }))
   );
 });

@@ -91,8 +91,8 @@ button{font-family:inherit;font-size:16px;color:inherit;border:0;background:none
 .btn:disabled{opacity:.45}
 
 /* maqam list */
-.maqam-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.mq{
+.maqam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.mq{min-width:0;
   text-align:right;padding:14px;border-radius:18px;border:1px solid var(--line);
   background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
   display:block;width:100%;
